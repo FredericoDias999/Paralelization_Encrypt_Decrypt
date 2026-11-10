@@ -1,0 +1,16 @@
+[package]
+name = "cifra"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "cifra"
+path = "Cifra.rs"
+
+[dependencies]
+aes = "0.8"
+ctr = "0.9"
+rand = "0.8"
+
+[profile.release]
+opt-level = 3
