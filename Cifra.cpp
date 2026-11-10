@@ -119,7 +119,7 @@ int main() {
         encryptWithCTR(file, key, randomBytes(BLOCK));
         auto t1 = std::chrono::steady_clock::now();
         long long ns = std::chrono::duration_cast<std::chrono::nanoseconds>(t1 - t0).count();
-        std::cout << "Time: " << ns / 1e6 << " ms\n";
+        std::cout << "Time: " << ns / 1e6 << "ms\n";
     } catch (const std::exception& e) {
         std::cerr << e.what() << "\n";
         return 1;

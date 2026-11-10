@@ -99,7 +99,7 @@ fn run() -> Result<(), BoxErr> {
     encrypt_with_ctr(file, &key, &iv)?;
     let ns = t0.elapsed().as_nanos();
 
-    println!("Time: {} ms", ns as f64 / 1e6);
+    println!("Time: {}ms", ns as f64 / 1e6);
     Ok(())
 }
 
