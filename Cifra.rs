@@ -61,7 +61,7 @@ fn encrypt_with_ctr(in_path: &str, key: &[u8; 16], iv: &[u8; 16]) -> Result<(), 
         .file_name()
         .ok_or("invalid input path")?
         .to_string_lossy();
-    let out_name = format!("{file_name}.enc");
+    let out_name = format!("{file_name}_rust.enc");
     let out_path: &str = &out_name;
 
     {
@@ -92,6 +92,8 @@ fn run() -> Result<(), BoxErr> {
     let mut iv = [0u8; 16];
     OsRng.fill_bytes(&mut key);
     OsRng.fill_bytes(&mut iv);
+
+    std::fs::write("key_rust.bin", key)?;
 
     let file = "1.pdf";
 

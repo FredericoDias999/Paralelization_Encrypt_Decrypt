@@ -80,7 +80,7 @@ static void encryptWithCTR(const std::string& inPath, const Bytes& key, const By
     uint64_t baseBlocks  = totalBlocks / nCores;
     uint64_t extra       = totalBlocks % nCores;
 
-    std::string outPath = std::filesystem::path(inPath).filename().string() + ".enc";
+    std::string outPath = std::filesystem::path(inPath).filename().string() + "_c++.enc";
 
         {
         std::ofstream out(outPath, std::ios::binary | std::ios::trunc);
@@ -114,6 +114,10 @@ static void encryptWithCTR(const std::string& inPath, const Bytes& key, const By
 int main() {
     try {
         Bytes key = randomBytes(16);
+        std::ofstream kf("key_c++.bin", std::ios::binary | std::ios::trunc);
+        kf.write(reinterpret_cast<const char*>(key.data()), key.size());
+        if (!kf) throw std::runtime_error("could not write key.bin");
+        kf.close();
         std::string file = "1.pdf";
         auto t0 = std::chrono::steady_clock::now();
         encryptWithCTR(file, key, randomBytes(BLOCK));

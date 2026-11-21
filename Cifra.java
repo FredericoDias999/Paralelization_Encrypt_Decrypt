@@ -2,6 +2,8 @@ import java.io.File;
 import java.math.BigInteger;
 import java.nio.ByteBuffer;
 import java.nio.channels.FileChannel;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.security.Key;
 import java.security.NoSuchAlgorithmException;
@@ -20,11 +22,12 @@ public class Cifra {
     public void main(String[] args) {
         try {
             Key key = generateKey(128);
+            Files.write(Path.of("key_java.bin"), key.getEncoded());
             File f = new File("1.pdf"); //File To Test it With
             /*
                 WARM-UP do algoritmo
              */
-            for (int i = 0; i < 30; i++) encryptWithCTR(f, key, generateIv());
+            for (int i = 0; i < 71; i++) encryptWithCTR(f, key, generateIv());
 
             long nanoTime = System.nanoTime();
             encryptWithCTR(f, key, generateIv());
@@ -55,7 +58,7 @@ public class Cifra {
         Thread [] threads = new Thread[nCores];
         Throwable [] errors = new Throwable[nCores];
 
-        File output = new File(f.getName() + ".enc");
+        File output = new File(f.getName() + "_java.enc");
 
         try(
             FileChannel in = FileChannel.open(f.toPath(), StandardOpenOption.READ);
