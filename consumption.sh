@@ -1,4 +1,7 @@
 sudo -v
+( while true; do sudo -n true; sleep 50; kill -0 "$$" 2>/dev/null || exit; done ) &
+KEEPALIVE=$!
+trap 'sudo pkill -x powerjoular 2>/dev/null; kill $KEEPALIVE 2>/dev/null' EXIT
 OUT="benchmark_results.csv"
 echo "phase,language,run,power_consumption_J" > "$OUT"
 
@@ -10,7 +13,9 @@ start_powerjoular() {
 }
 
 stop_powerjoular() {
-    sudo kill -INT "$POWER_PID"
+    sudo pkill -INT -x powerjoular
+    for _ in {1..10}; do pgrep -x powerjoular >/dev/null || break; sleep 0.5; done
+    sudo pkill -TERM -x powerjoular 2>/dev/null
     wait "$POWER_PID" 2>/dev/null || true
 }
 
@@ -58,10 +63,7 @@ cargo build --release --bin decifra
 start_powerjoular encrypt_power_java.csv
 
 for((i = 0; i < 30; i++)); do
-    output=$(java Cifra) || {
-        echo "Java encryption failed at run $i"
-        break
-    }
+    output=$(timeout 600 java Cifra) || { echo "Java failed/timeout at run $i"; break; }
     echo "encrypt,Java,$i,0" >> "$OUT"
 done
 sleep 2
@@ -99,10 +101,7 @@ avg_energy=$(awk -v e="$batch_energy" 'BEGIN {printf "%.8f", e/30}')
 update_energy "encrypt" "Rust" "$avg_energy"
 start_powerjoular decrypt_power_java.csv
 for((i = 0; i < 30; i++));do
-    output=$(java Decifra) || {
-        echo "Java decryption failed at run $i"
-        break
-    }
+    output=$(timeout 600 java Decifra) || { echo "Java failed/timeout at run $i"; break; }
     echo "decrypt,Java,$i,0" >> "$OUT"
 done
 sleep 2
@@ -137,5 +136,5 @@ batch_energy=$(calculate_energy "decrypt_power_rust.csv")
 avg_energy=$(awk -v e="$batch_energy" 'BEGIN {printf "%.8f", e/30}')
 update_energy "decrypt" "Rust" "$avg_energy"
 
-rm -f *.class *.lock cifra_cpp decifra_cpp *.enc 1_dec_*.pdf key_*.bin decrypt_*.csv encrypt_*.csv
+rm -f *.class *.lock cifra_cpp decifra_cpp *.enc key_*.bin decrypt_*.csv encrypt_*.csv
 rm -rf target/
