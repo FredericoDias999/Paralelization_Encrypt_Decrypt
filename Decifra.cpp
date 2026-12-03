@@ -122,7 +122,7 @@ int main() {
         std::vector<uint8_t> key((std::istreambuf_iterator<char>(kf)), {});
 
         auto t0 = std::chrono::steady_clock::now();
-        decryptWithCTR("1.pdf_java.enc", key);
+        decryptWithCTR("1.pdf_c++.enc", key);
         auto t1 = std::chrono::steady_clock::now();
 
         std::cout << "Time: "
