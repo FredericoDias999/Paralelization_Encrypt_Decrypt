@@ -86,5 +86,5 @@ done
 
 mv "${OUT}.tmp" "$OUT"
 
-rm -f *.class *.lock cifra_cpp decifra_cpp *.enc 1_dec_*.pdf key_*.bin
+rm -f *.class *.lock cifra_cpp decifra_cpp *.enc key_*.bin
 rm -rf target/
