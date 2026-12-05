@@ -5,3 +5,7 @@
 *.jpeg
 *.jpg
 *.csv
+target/
+*.lock
+*.xlsx
+*.zip
