@@ -25,7 +25,7 @@ public class Decifra {
         /*
             WARM-UP do algoritmo
         */
-        for (int i = 0; i < 70; i++) decryptWithCTR(f, key);
+        for (int i = 0; i < 28; i++) decryptWithCTR(f, key);
 
         long nanoTime = System.nanoTime();
         decryptWithCTR(f, key);

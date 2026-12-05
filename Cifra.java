@@ -27,7 +27,7 @@ public class Cifra {
             /*
                 WARM-UP do algoritmo
              */
-            for (int i = 0; i < 71; i++) encryptWithCTR(f, key, generateIv());
+            for (int i = 0; i < 31; i++) encryptWithCTR(f, key, generateIv());
 
             long nanoTime = System.nanoTime();
             encryptWithCTR(f, key, generateIv());
