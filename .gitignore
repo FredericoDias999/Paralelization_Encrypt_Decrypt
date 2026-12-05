@@ -1,11 +1,8 @@
 *.pdf
 *.class
 *.enc
-*.png
 *.jpeg
 *.jpg
-*.csv
 target/
 *.lock
-*.xlsx
 *.zip
